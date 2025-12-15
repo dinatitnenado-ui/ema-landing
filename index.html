@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЭМА - Твой эмоциональный переводчик</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ema: {
+                            light: '#E0F7FA',
+                            main: '#4DD0E1',
+                            dark: '#0097A7',
+                            text: '#263238',
+                            bg: '#F5F9FA'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #B2EBF2; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4DD0E1; }
+
+        .chat-bubble {
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        @keyframes popIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-700 { animation-delay: 0.7s; }
+
+        .text-gradient {
+            background: linear-gradient(to right, #0097A7, #4DD0E1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Language Switcher Styles */
+        .lang-switch {
+            cursor: pointer;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+        .lang-switch.active {
+            color: #0097A7; /* ema-dark */
+            text-decoration: underline;
+        }
+        .lang-switch:hover {
+            color: #4DD0E1;
+        }
+    </style>
+</head>
+<body class="font-sans text-ema-text antialiased bg-white selection:bg-ema-main selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-ema-main rounded-full flex items-center justify-center text-white font-bold">Э</div>
+                    <span class="font-bold text-xl tracking-tight" data-i18n="logo_text">Эма</span>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <!-- Language Switcher -->
+                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                        <span onclick="switchLang('ru')" class="lang-switch active" id="lang-ru">RU</span>
+                        <span>|</span>
+                        <span onclick="switchLang('en')" class="lang-switch" id="lang-en">EN</span>
+                    </div>
+
+                    <a href="https://t.me/eemmaai_bot" target="_blank" class="bg-ema-main hover:bg-ema-dark text-white px-5 py-2 rounded-full font-bold transition-all transform hover:scale-105 shadow-lg text-sm md:text-base" data-i18n="nav_start">
+                        Начать
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BLOCK 1: Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-gradient-to-b from-ema-light to-white">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-ema-main/10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 rounded-full bg-blue-300/10 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Text -->
+                <div class="text-center lg:text-left fade-in-section">
+                    <span class="inline-block py-1 px-3 rounded-full bg-white border border-ema-main/30 text-ema-dark text-sm font-semibold mb-6 shadow-sm" data-i18n="hero_tag">
+                        🌿 Эмоциональный интеллект
+                    </span>
+                    <h1 class="text-4xl lg:text-6xl font-extrabold leading-tight mb-6" data-i18n="hero_title">
+                        ЭМА — <br>
+                        <span class="text-gradient">эмоциональный переводчик</span>
+                    </h1>
+                    <p class="text-lg lg:text-xl text-gray-600 mb-8 leading-relaxed" data-i18n="hero_desc">
+                        Говори о чувствах спокойно. Твой переводчик, который превращает сложные эмоции в мягкие и ясные слова — чтобы тебя слышали, а отношения становились ближе.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="https://t.me/eemmaai_bot" target="_blank" class="bg-ema-main hover:bg-ema-dark text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-ema-main/50 transform hover:-translate-y-1 flex items-center justify-center gap-2" data-i18n="hero_cta">
+                            <i class="fab fa-telegram-plane"></i> Попробовать бесплатно
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Phone Mockup -->
+                <div class="flex justify-center lg:justify-end fade-in-section delay-300">
+                    <div class="relative w-[300px] h-[600px] bg-white rounded-[3rem] border-8 border-gray-900 shadow-2xl overflow-hidden">
+                        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-xl z-20"></div>
+                        <div class="w-full h-full bg-ema-bg flex flex-col pt-10">
+                            <!-- Chat Header -->
+                            <div class="px-4 py-3 bg-white shadow-sm flex items-center gap-3 z-10">
+                                <div class="w-8 h-8 rounded-full bg-ema-light flex items-center justify-center text-lg">🌿</div>
+                                <div>
+                                    <p class="font-bold text-sm" data-i18n="chat_name">Эма</p>
+                                    <p class="text-xs text-ema-dark">bot</p>
+                                </div>
+                            </div>
+                            <!-- Messages -->
+                            <div class="flex-1 p-4 space-y-4 overflow-y-auto text-sm">
+                                <div class="flex justify-end chat-bubble delay-500">
+                                    <div class="bg-ema-main text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] shadow-sm" data-i18n="phone_msg_1">
+                                        Я так устала, просто сил нет объяснять...
+                                    </div>
+                                </div>
+                                <div class="flex justify-start chat-bubble delay-700">
+                                    <div class="bg-white text-gray-700 p-3 rounded-2xl rounded-tl-none max-w-[85%] shadow-sm border border-gray-100" data-i18n="phone_msg_2">
+                                        Понимаю. Усталость — это сигнал «стоп». Что именно забирает силы?
+                                    </div>
+                                </div>
+                                <div class="flex justify-end chat-bubble delay-1000" style="animation-delay: 1s;">
+                                    <div class="bg-ema-main text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] shadow-sm" data-i18n="phone_msg_3">
+                                        Давление на работе...
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-white border-t border-gray-100">
+                                <div class="h-8 bg-gray-100 rounded-full w-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 2: Problem -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in-section">
+            <h2 class="text-3xl lg:text-4xl font-bold mb-12 text-gray-800" data-i18n="problem_title">
+                Мы часто чувствуем больше,<br> чем можем объяснить словами
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards -->
+                <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:border-red-200 transition-colors">
+                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center text-red-500 text-xl mb-4 mx-auto"><i class="fas fa-comment-slash"></i></div>
+                    <p class="font-medium text-gray-700" data-i18n="problem_1">Замолкаем и уходим в себя</p>
+                </div>
+                 <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:border-red-200 transition-colors">
+                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center text-red-500 text-xl mb-4 mx-auto"><i class="fas fa-bomb"></i></div>
+                    <p class="font-medium text-gray-700" data-i18n="problem_2">Срываемся на партнера</p>
+                </div>
+                 <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:border-red-200 transition-colors">
+                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center text-red-500 text-xl mb-4 mx-auto"><i class="fas fa-shield-alt"></i></div>
+                    <p class="font-medium text-gray-700" data-i18n="problem_3">Закрываемся и раним</p>
+                </div>
+                 <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:border-red-200 transition-colors lg:col-span-1">
+                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center text-red-500 text-xl mb-4 mx-auto"><i class="fas fa-question"></i></div>
+                    <p class="font-medium text-gray-700" data-i18n="problem_4">Чувствуем, что нас не понимают</p>
+                </div>
+                 <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:border-red-200 transition-colors lg:col-span-2">
+                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center text-red-500 text-xl mb-4 mx-auto"><i class="fas fa-heart-broken"></i></div>
+                    <p class="font-medium text-gray-700" data-i18n="problem_5">Теряем контакт, даже если любим</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 3: Meet Ema -->
+    <section class="py-20 bg-ema-light/50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in-section">
+            <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center text-4xl shadow-md mx-auto mb-6 transform hover:scale-110 transition-transform duration-300">🌿</div>
+            <h2 class="text-3xl font-bold mb-6" data-i18n="meet_title">Познакомься с Эмой</h2>
+            <p class="text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto" data-i18n="meet_text">
+                Эма — бот по эмоциональному интеллекту, который помогает распознавать чувства и <span class="text-ema-dark font-bold">экологично</span> выражать их партнеру.<br><br>Она мягко направляет, не оценивает и всегда говорит с позиции заботы и уважения.
+            </p>
+        </div>
+    </section>
+
+    <!-- BLOCK 4: How Ema Helps -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl lg:text-4xl font-bold text-center mb-16" data-i18n="how_title">Как Эма помогает</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-8 rounded-3xl hover:shadow-soft transition-all fade-in-section">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-500 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6"><i class="fas fa-heart"></i></div>
+                    <h3 class="text-xl font-bold mb-4" data-i18n="how_1_title">1. Понимает твое состояние</h3>
+                    <p class="text-gray-600" data-i18n="how_1_text">Ты пишешь, что случилось — Эма помогает назвать эмоцию точно: раздражение, тревогу, разочарование или уязвимость.</p>
+                </div>
+                <div class="text-center p-8 rounded-3xl hover:shadow-soft transition-all fade-in-section" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-teal-100 text-teal-500 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6"><i class="fas fa-lightbulb"></i></div>
+                    <h3 class="text-xl font-bold mb-4" data-i18n="how_2_title">2. Объясняет суть</h3>
+                    <p class="text-gray-600" data-i18n="how_2_text">Эма кратко помогает понять, что именно вызывает чувство, какую глубинную потребность оно закрывает (или не закрывает).</p>
+                </div>
+                <div class="text-center p-8 rounded-3xl hover:shadow-soft transition-all fade-in-section" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-purple-100 text-purple-500 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6"><i class="fas fa-comment-dots"></i></div>
+                    <h3 class="text-xl font-bold mb-4" data-i18n="how_3_title">3. Переводит в мягкие фразы</h3>
+                    <p class="text-gray-600" data-i18n="how_3_text">Создает I-feel фразы (Я-сообщения), которые помогают быть услышанной, без обвинений и давления на партнера.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 5: Dialogue Example -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1 fade-in-section">
+                    <h2 class="text-3xl font-bold mb-6" data-i18n="dialogue_title">Как это выглядит в жизни</h2>
+                    <p class="text-lg text-gray-600 mb-8" data-i18n="dialogue_desc">Вместо ссоры — конструктивный диалог. Эма помогает трансформировать боль в просьбу.</p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-red-100 text-red-500 flex items-center justify-center mt-1 flex-shrink-0"><i class="fas fa-times"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-800" data-i18n="dialogue_usual_label">Обычно мы говорим:</h4>
+                                <p class="text-gray-600 italic" data-i18n="dialogue_usual_text">«Он задержался снова и не написал. Я сейчас взорвусь. Я ненавижу его.»</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-green-100 text-green-500 flex items-center justify-center mt-1 flex-shrink-0"><i class="fas fa-check"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-800" data-i18n="dialogue_ema_label">Эма помогает сказать:</h4>
+                                <p class="text-gray-600 font-medium text-ema-dark" data-i18n="dialogue_ema_text">«Я волнуюсь, когда не знаю, что происходит. Мне хочется чувствовать себя в контакте.»</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2 fade-in-section">
+                    <div class="bg-white p-6 rounded-[2rem] shadow-xl border border-gray-100 max-w-md mx-auto">
+                        <!-- Example Chat -->
+                        <div class="flex gap-3 mb-6 justify-end">
+                            <div class="bg-gray-100 p-4 rounded-2xl rounded-tr-sm text-gray-800 text-sm md:text-base" data-i18n="dialogue_chat_user">
+                                Он задержался снова и не написал. Я сейчас взорвусь. Я ненавижу его.
+                            </div>
+                            <div class="w-8 h-8 bg-gray-300 rounded-full flex-shrink-0 overflow-hidden">
+                                <img src="https://ui-avatars.com/api/?name=You&background=random" alt="User">
+                            </div>
+                        </div>
+                        <div class="flex gap-3 mb-4">
+                            <div class="w-8 h-8 bg-ema-light rounded-full flex items-center justify-center text-lg flex-shrink-0">🌿</div>
+                            <div class="space-y-2 w-full">
+                                <div class="bg-ema-bg p-4 rounded-2xl rounded-tl-sm border border-ema-main/10 text-sm">
+                                    <p class="font-bold text-gray-700 mb-1" data-i18n="dialogue_analysis_emo_label">Эмоция:</p>
+                                    <p class="mb-3" data-i18n="dialogue_analysis_emo_val">💔 Разочарование + 😨 Тревога</p>
+                                    <p class="font-bold text-gray-700 mb-1" data-i18n="dialogue_analysis_why_label">Почему так:</p>
+                                    <p data-i18n="dialogue_analysis_why_val">Тебе важно внимание и предсказуемость в отношениях. Это про безопасность.</p>
+                                </div>
+                                <div class="bg-white border-l-4 border-ema-main p-4 shadow-sm rounded-r-xl text-sm">
+                                    <p class="font-bold text-ema-dark mb-2" data-i18n="dialogue_suggestion_label">💬 ФРАЗА ДЛЯ СОБЕСЕДНИКА:</p>
+                                    <p class="italic text-gray-700" data-i18n="dialogue_suggestion_text">«Я волнуюсь, когда не знаю, что происходит. Скажи, пожалуйста, если задерживаешься. Мне хочется чувствовать себя в контакте.»</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 6: Why Ema Works -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-16" data-i18n="why_title">Почему Эма работает</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 bg-gray-50 rounded-2xl hover:bg-ema-light/30 transition-colors fade-in-section">
+                    <div class="text-3xl mb-4 text-ema-main"><i class="fas fa-leaf"></i></div>
+                    <h3 class="font-bold mb-2" data-i18n="why_1_title">Экологичная коммуникация</h3>
+                    <p class="text-sm text-gray-600" data-i18n="why_1_text">Без обвинений, манипуляций и давления.</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl hover:bg-ema-light/30 transition-colors fade-in-section" style="transition-delay: 0.1s;">
+                    <div class="text-3xl mb-4 text-ema-main"><i class="fas fa-eye"></i></div>
+                    <h3 class="font-bold mb-2" data-i18n="why_2_title">Осознанность в отношениях</h3>
+                    <p class="text-sm text-gray-600" data-i18n="why_2_text">Ты понимаешь себя лучше — и партнер тебя тоже.</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl hover:bg-ema-light/30 transition-colors fade-in-section" style="transition-delay: 0.2s;">
+                    <div class="text-3xl mb-4 text-ema-main"><i class="fas fa-handshake"></i></div>
+                    <h3 class="font-bold mb-2" data-i18n="why_3_title">Меньше конфликтов</h3>
+                    <p class="text-sm text-gray-600" data-i18n="why_3_text">Разговоры становятся мягче и честнее.</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl hover:bg-ema-light/30 transition-colors fade-in-section" style="transition-delay: 0.3s;">
+                    <div class="text-3xl mb-4 text-ema-main"><i class="fas fa-graduation-cap"></i></div>
+                    <h3 class="font-bold mb-2" data-i18n="why_4_title">Навык на всю жизнь</h3>
+                    <p class="text-sm text-gray-600" data-i18n="why_4_text">Каждый диалог с Эмой — тренировка эмоциональной грамотности.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 7: Science -->
+    <section class="py-20 bg-ema-light">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in-section">
+            <h2 class="text-2xl font-bold mb-6 text-ema-dark" data-i18n="science_title">Создано на пересечении науки и эмпатии</h2>
+            <p class="text-lg mb-8" data-i18n="science_subtitle">Эма опирается на:</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="bg-white px-4 py-2 rounded-full shadow-sm text-gray-700 font-medium flex items-center gap-2" data-i18n="science_tag_1">
+                    <i class="fas fa-brain text-ema-main"></i> Методы MSCEIT
+                </span>
+                <span class="bg-white px-4 py-2 rounded-full shadow-sm text-gray-700 font-medium flex items-center gap-2" data-i18n="science_tag_2">
+                    <i class="fas fa-spa text-ema-main"></i> Практики саморефлексии
+                </span>
+                <span class="bg-white px-4 py-2 rounded-full shadow-sm text-gray-700 font-medium flex items-center gap-2" data-i18n="science_tag_3">
+                    <i class="fas fa-comments text-ema-main"></i> Ненасильственное общение (NVC)
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 8: Testimonials -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-16" data-i18n="reviews_title">Что говорят люди</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-3xl relative fade-in-section">
+                    <div class="text-ema-main text-4xl absolute top-4 left-6 opacity-20">❝</div>
+                    <p class="text-gray-700 italic relative z-10 mb-4" data-i18n="review_1_text">С Эмой я впервые смогла сказать партнеру, что мне больно — без слез и крика.</p>
+                    <p class="font-bold text-sm text-gray-900" data-i18n="review_1_author">— Анна, 28 лет</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-3xl relative fade-in-section" style="transition-delay: 0.1s;">
+                    <div class="text-ema-main text-4xl absolute top-4 left-6 opacity-20">❝</div>
+                    <p class="text-gray-700 italic relative z-10 mb-4" data-i18n="review_2_text">Она научила меня говорить “мне важно”, а не “ты должен”. Это изменило всё.</p>
+                    <p class="font-bold text-sm text-gray-900" data-i18n="review_2_author">— Михаил, 34 года</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-3xl relative fade-in-section" style="transition-delay: 0.2s;">
+                    <div class="text-ema-main text-4xl absolute top-4 left-6 opacity-20">❝</div>
+                    <p class="text-gray-700 italic relative z-10 mb-4" data-i18n="review_3_text">Конфликтов стало в два раза меньше. Мы наконец-то слышим друг друга.</p>
+                    <p class="font-bold text-sm text-gray-900" data-i18n="review_3_author">— Пара Мария и Олег</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 9: Footer -->
+    <footer class="bg-ema-main text-white py-20">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl lg:text-4xl font-bold mb-6" data-i18n="footer_title">Эма рядом</h2>
+            <p class="text-xl mb-10 opacity-90" data-i18n="footer_subtitle">Чтобы помочь найти слова и сохранить близость, когда это труднее всего.</p>
+            <a href="https://t.me/eemmaai_bot" target="_blank" class="bg-white text-ema-dark px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:bg-gray-100 transition-all transform hover:-translate-y-1 inline-block" data-i18n="footer_cta">
+                Начать бесплатно
+            </a>
+            <div class="mt-12 text-sm opacity-60" data-i18n="footer_copy">
+                &copy; 2025 Ema Bot. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Translations & Script -->
+    <script>
+        const translations = {
+            ru: {
+                logo_text: "Эма",
+                nav_start: "Начать",
+                hero_tag: "🌿 Эмоциональный интеллект",
+                hero_title: "ЭМА — <br><span class=\"text-gradient\">эмоциональный переводчик</span>",
+                hero_desc: "Говори о чувствах спокойно. Твой переводчик, который превращает сложные эмоции в мягкие и ясные слова — чтобы тебя слышали, а отношения становились ближе.",
+                hero_cta: '<i class="fab fa-telegram-plane"></i> Попробовать бесплатно',
+                chat_name: "Эма",
+                phone_msg_1: "Я так устала, просто сил нет объяснять...",
+                phone_msg_2: "Понимаю. Усталость — это сигнал «стоп». Что именно забирает силы?",
+                phone_msg_3: "Давление на работе...",
+                problem_title: "Мы часто чувствуем больше,<br> чем можем объяснить словами",
+                problem_1: "Замолкаем и уходим в себя",
+                problem_2: "Срываемся на партнера",
+                problem_3: "Закрываемся и раним",
+                problem_4: "Чувствуем, что нас не понимают",
+                problem_5: "Теряем контакт, даже если любим",
+                meet_title: "Познакомься с Эмой",
+                meet_text: "Эма — бот по эмоциональному интеллекту, который помогает распознавать чувства и <span class=\"text-ema-dark font-bold\">экологично</span> выражать их партнеру.<br><br>Она мягко направляет, не оценивает и всегда говорит с позиции заботы и уважения.",
+                how_title: "Как Эма помогает",
+                how_1_title: "1. Понимает твое состояние",
+                how_1_text: "Ты пишешь, что случилось — Эма помогает назвать эмоцию точно: раздражение, тревогу, разочарование или уязвимость.",
+                how_2_title: "2. Объясняет суть",
+                how_2_text: "Эма кратко помогает понять, что именно вызывает чувство, какую глубинную потребность оно закрывает (или не закрывает).",
+                how_3_title: "3. Переводит в мягкие фразы",
+                how_3_text: "Создает I-feel фразы (Я-сообщения), которые помогают быть услышанной, без обвинений и давления на партнера.",
+                dialogue_title: "Как это выглядит в жизни",
+                dialogue_desc: "Вместо ссоры — конструктивный диалог. Эма помогает трансформировать боль в просьбу.",
+                dialogue_usual_label: "Обычно мы говорим:",
+                dialogue_usual_text: "«Он задержался снова и не написал. Я сейчас взорвусь. Я ненавижу его.»",
+                dialogue_ema_label: "Эма помогает сказать:",
+                dialogue_ema_text: "«Я волнуюсь, когда не знаю, что происходит. Мне хочется чувствовать себя в контакте.»",
+                dialogue_chat_user: "Он задержался снова и не написал. Я сейчас взорвусь. Я ненавижу его.",
+                dialogue_analysis_emo_label: "Эмоция:",
+                dialogue_analysis_emo_val: "💔 Разочарование + 😨 Тревога",
+                dialogue_analysis_why_label: "Почему так:",
+                dialogue_analysis_why_val: "Тебе важно внимание и предсказуемость в отношениях. Это про безопасность.",
+                dialogue_suggestion_label: "💬 ФРАЗА ДЛЯ СОБЕСЕДНИКА:",
+                dialogue_suggestion_text: "«Я волнуюсь, когда не знаю, что происходит. Скажи, пожалуйста, если задерживаешься. Мне хочется чувствовать себя в контакте.»",
+                why_title: "Почему Эма работает",
+                why_1_title: "Экологичная коммуникация",
+                why_1_text: "Без обвинений, манипуляций и давления.",
+                why_2_title: "Осознанность в отношениях",
+                why_2_text: "Ты понимаешь себя лучше — и партнер тебя тоже.",
+                why_3_title: "Меньше конфликтов",
+                why_3_text: "Разговоры становятся мягче и честнее.",
+                why_4_title: "Навык на всю жизнь",
+                why_4_text: "Каждый диалог с Эмой — тренировка эмоциональной грамотности.",
+                science_title: "Создано на пересечении науки и эмпатии",
+                science_subtitle: "Эма опирается на:",
+                science_tag_1: '<i class="fas fa-brain text-ema-main"></i> Методы MSCEIT',
+                science_tag_2: '<i class="fas fa-spa text-ema-main"></i> Практики саморефлексии',
+                science_tag_3: '<i class="fas fa-comments text-ema-main"></i> Ненасильственное общение (NVC)',
+                reviews_title: "Что говорят люди",
+                review_1_text: "С Эмой я впервые смогла сказать партнеру, что мне больно — без слез и крика.",
+                review_1_author: "— Анна, 28 лет",
+                review_2_text: "Она научила меня говорить “мне важно”, а не “ты должен”. Это изменило всё.",
+                review_2_author: "— Михаил, 34 года",
+                review_3_text: "Конфликтов стало в два раза меньше. Мы наконец-то слышим друг друга.",
+                review_3_author: "— Пара Мария и Олег",
+                footer_title: "Эма рядом",
+                footer_subtitle: "Чтобы помочь найти слова и сохранить близость, когда это труднее всего.",
+                footer_cta: "Начать бесплатно",
+                footer_copy: "&copy; 2025 Ema Bot. All rights reserved."
+            },
+            en: {
+                logo_text: "Ema",
+                nav_start: "Start",
+                hero_tag: "🌿 Emotional Intelligence",
+                hero_title: "EMA — <br><span class=\"text-gradient\">emotional translator</span>",
+                hero_desc: "Speak about feelings calmly. Your translator turns complex emotions into soft and clear words — so you are heard, and relationships grow closer.",
+                hero_cta: '<i class="fab fa-telegram-plane"></i> Try for Free',
+                chat_name: "Ema",
+                phone_msg_1: "I'm so tired, I just don't have the energy to explain...",
+                phone_msg_2: "I understand. Fatigue is a \"stop\" signal. What exactly is draining your energy?",
+                phone_msg_3: "Pressure at work...",
+                problem_title: "We often feel more than<br> we can explain with words",
+                problem_1: "Shut down and withdraw",
+                problem_2: "Lash out at our partner",
+                problem_3: "Close off and hurt others",
+                problem_4: "Feel misunderstood",
+                problem_5: "Lose connection, even if we love",
+                meet_title: "Meet Ema",
+                meet_text: "Ema is an emotional intelligence bot that helps recognize feelings and <span class=\"text-ema-dark font-bold\">ecologically</span> express them to your partner.<br><br>She gently guides, does not judge, and always speaks from a place of care and respect.",
+                how_title: "How Ema Helps",
+                how_1_title: "1. Understands your state",
+                how_1_text: "You write what happened — Ema helps name the emotion precisely: irritation, anxiety, disappointment, or vulnerability.",
+                how_2_title: "2. Explains the essence",
+                how_2_text: "Ema briefly helps understand exactly what causes the feeling, what deep need it covers (or doesn't cover).",
+                how_3_title: "3. Translates into soft phrases",
+                how_3_text: "Creates I-feel phrases (I-messages) that help you be heard, without accusations or pressure on your partner.",
+                dialogue_title: "How it looks in real life",
+                dialogue_desc: "Instead of an argument — a constructive dialogue. Ema helps transform pain into a request.",
+                dialogue_usual_label: "Usually we say:",
+                dialogue_usual_text: "«He's late again and didn't text. I'm going to explode. I hate him.»",
+                dialogue_ema_label: "Ema helps say:",
+                dialogue_ema_text: "«I worry when I don't know what's happening. I want to feel connected.»",
+                dialogue_chat_user: "He's late again and didn't text. I'm going to explode. I hate him.",
+                dialogue_analysis_emo_label: "Emotion:",
+                dialogue_analysis_emo_val: "💔 Disappointment + 😨 Anxiety",
+                dialogue_analysis_why_label: "Why so:",
+                dialogue_analysis_why_val: "Attention and predictability in relationships are important to you. It's about safety.",
+                dialogue_suggestion_label: "💬 PHRASE FOR THE PARTNER:",
+                dialogue_suggestion_text: "«I worry when I don't know what's happening. Please tell me if you're running late. I want to feel connected.»",
+                why_title: "Why Ema Works",
+                why_1_title: "Ecological Communication",
+                why_1_text: "Without accusations, manipulation, or pressure.",
+                why_2_title: "Awareness in Relationships",
+                why_2_text: "You understand yourself better — and your partner does too.",
+                why_3_title: "Fewer Conflicts",
+                why_3_text: "Conversations become softer and more honest.",
+                why_4_title: "A Skill for Life",
+                why_4_text: "Every dialogue with Ema is emotional literacy training.",
+                science_title: "Created at the Intersection of Science and Empathy",
+                science_subtitle: "Ema relies on:",
+                science_tag_1: '<i class="fas fa-brain text-ema-main"></i> MSCEIT Methods',
+                science_tag_2: '<i class="fas fa-spa text-ema-main"></i> Self-reflection Practices',
+                science_tag_3: '<i class="fas fa-comments text-ema-main"></i> Nonviolent Communication (NVC)',
+                reviews_title: "What People Say",
+                review_1_text: "With Ema, for the first time I was able to tell my partner that I was hurt — without tears and screaming.",
+                review_1_author: "— Anna, 28 years old",
+                review_2_text: "She taught me to say 'it’s important to me' instead of 'you must'. It changed everything.",
+                review_2_author: "— Michael, 34 years old",
+                review_3_text: "Conflicts have halved. We finally hear each other.",
+                review_3_author: "— Couple Maria and Oleg",
+                footer_title: "Ema is Here",
+                footer_subtitle: "To help find the words and keep closeness when it's hardest.",
+                footer_cta: "Start for Free",
+                footer_copy: "&copy; 2025 Ema Bot. All rights reserved."
+            }
+        };
+
+        function switchLang(lang) {
+            // Update active state of buttons
+            document.querySelectorAll('.lang-switch').forEach(el => el.classList.remove('active'));
+            document.getElementById(`lang-${lang}`).classList.add('active');
+
+            // Update text content
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+        }
+
+        // Animation script
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const sections = document.querySelectorAll('.fade-in-section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
